@@ -1,0 +1,322 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--odr-dark:#1A2E35;--odr-primary:#2C6E6A;--odr-accent:#C9956B;--odr-light:#F7F3EE;--odr-soft:#E8E0D5;--odr-muted:#7B8D97;--odr-err:#C0392B;--odr-ok:#27AE60}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--color-background-tertiary);color:var(--color-text-primary)}
+.hdr{background:var(--odr-dark);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.hdr .logo{color:var(--odr-accent);font-weight:700;font-size:20px;font-family:Georgia,serif}
+.hdr .sub{color:var(--odr-muted);font-size:12px;margin-left:8px}
+.hdr button{padding:7px 14px;border-radius:6px;border:none;font-size:12px;font-weight:600;cursor:pointer}
+.btn-list{background:var(--odr-primary);color:#fff}
+.btn-csv{background:transparent;border:1px solid var(--odr-accent)!important;color:var(--odr-accent)}
+.btn-new{background:var(--odr-primary);color:#fff}
+.wrap{max-width:540px;margin:0 auto;padding:16px 16px 100px}
+h2{font-family:Georgia,serif;font-size:22px;font-weight:700;color:var(--color-text-primary);margin-bottom:2px}
+.sub-h{font-size:13px;color:var(--odr-muted);margin-bottom:16px}
+label.field{display:block;font-size:11px;font-weight:600;color:var(--odr-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+label.field .req{color:var(--odr-accent)}
+input[type=text],input[type=email],input[type=tel],textarea,select{width:100%;padding:11px 12px;border-radius:8px;border:1.5px solid var(--odr-soft);font-size:14px;color:var(--color-text-primary);background:var(--color-background-primary);outline:none;transition:border-color .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--odr-primary)}
+textarea{resize:vertical;font-family:inherit}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.mb{margin-bottom:14px}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{padding:7px 14px;border-radius:18px;border:1.5px solid var(--odr-soft);background:var(--color-background-primary);color:var(--color-text-primary);font-size:12px;cursor:pointer;transition:all .15s;user-select:none}
+.badge.on{background:var(--odr-primary);color:#fff;border-color:var(--odr-primary);font-weight:600}
+.temps{display:flex;gap:8px;flex-wrap:wrap}
+.temp-btn{flex:1;min-width:90px;padding:10px 6px;border-radius:10px;border:1.5px solid var(--odr-soft);background:var(--color-background-primary);cursor:pointer;text-align:center;transition:all .15s}
+.temp-btn.on{border-width:2.5px}
+.temp-btn .icon{font-size:16px}
+.temp-btn .lbl{font-size:11px;font-weight:600;margin-top:2px}
+.temp-btn .desc{font-size:9px;color:var(--odr-muted)}
+.submit-btn{width:100%;padding:15px;border-radius:10px;border:none;background:linear-gradient(135deg,var(--odr-primary),var(--odr-dark));color:#fff;font-size:15px;font-weight:700;cursor:pointer;margin-top:8px;transition:transform .1s}
+.submit-btn:active{transform:scale(.98)}
+.err-msg{font-size:11px;color:var(--odr-err);margin-top:-8px;margin-bottom:10px}
+.check-row{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:8px;background:var(--color-background-secondary);margin-bottom:14px}
+.check-row input[type=checkbox]{width:18px;height:18px;accent-color:var(--odr-primary)}
+.check-row label{font-size:13px;cursor:pointer;font-weight:500}
+.check-row .note{font-size:11px;color:var(--odr-muted)}
+.success{display:flex;flex-direction:column;align-items:center;justify-content:center;height:80vh;text-align:center;animation:pop .3s ease}
+.success .big{font-size:56px;margin-bottom:12px}
+.success .msg{font-size:20px;font-weight:700;color:var(--color-text-primary)}
+.success .cnt{font-size:13px;color:var(--odr-muted);margin-top:4px}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+.stats{display:flex;gap:10px;padding:12px 16px;background:var(--color-background-primary);border-bottom:1px solid var(--odr-soft);flex-wrap:wrap}
+.stat{flex:1;min-width:55px;text-align:center;padding:6px 4px;border-radius:8px}
+.stat .num{font-size:20px;font-weight:700}
+.stat .lbl{font-size:10px;color:var(--odr-muted)}
+.card{background:var(--color-background-primary);border-radius:10px;padding:14px;margin-bottom:10px;border-left:4px solid var(--odr-muted);box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.card .name{font-weight:700;font-size:14px}
+.card .co{font-size:12px;color:var(--odr-primary);font-weight:500}
+.card .meta{font-size:11px;color:var(--odr-muted);margin-top:4px;display:flex;flex-wrap:wrap;gap:8px}
+.card .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.card .tag{font-size:9px;padding:2px 7px;border-radius:10px;background:rgba(44,110,106,.1);color:var(--odr-primary);font-weight:500}
+.card .note-box{margin-top:6px;font-size:11px;font-style:italic;background:var(--color-background-secondary);padding:5px 8px;border-radius:6px}
+.card .order-badge{display:inline-block;margin-top:6px;font-size:10px;padding:3px 8px;border-radius:10px;background:rgba(201,149,107,.15);color:var(--odr-accent);font-weight:600}
+.card-hdr{display:flex;justify-content:space-between;align-items:flex-start}
+.card-hdr .date{font-size:10px;color:var(--odr-muted)}
+.card-hdr .del{background:none;border:none;color:var(--odr-muted);cursor:pointer;font-size:14px;padding:2px 4px}
+.search-bar{padding:10px 16px;display:flex;gap:8px;flex-wrap:wrap}
+.search-bar input{flex:1;min-width:160px;padding:9px 12px;border-radius:8px;border:1.5px solid var(--odr-soft);font-size:12px;outline:none}
+.filters{display:flex;gap:4px}
+.filt{padding:7px 12px;border-radius:6px;border:1px solid var(--odr-soft);background:var(--color-background-primary);color:var(--color-text-primary);font-size:12px;cursor:pointer}
+.filt.on{border:2px solid var(--odr-primary);background:var(--odr-primary);color:#fff}
+.list-wrap{padding:0 16px 80px}
+.foot{position:fixed;bottom:0;left:0;right:0;background:var(--color-background-primary);border-top:1px solid var(--odr-soft);padding:8px 16px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--odr-muted)}
+.foot button{padding:6px 12px;border-radius:6px;border:1px solid var(--odr-err);background:transparent;color:var(--odr-err);font-size:10px;cursor:pointer}
+.collector-grid{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.coll-btn{padding:9px 16px;border-radius:8px;border:1.5px solid var(--odr-soft);background:var(--color-background-primary);color:var(--color-text-primary);font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;user-select:none}
+.coll-btn.on{background:var(--odr-primary);color:#fff;border-color:var(--odr-primary);font-weight:700}
+.altro-input{margin-top:6px;display:none}
+.altro-input.show{display:block}
+</style>
+
+<div id="app"></div>
+
+<script>
+const TEAM=["Guzzino","Actis","Proia","Cirinei","Mattera"];
+const INTERESTS=["Distribuzione farmacia","Distribuzione parafarmacia","Distribuzione internazionale","Centro oncologico / Ospedale","E-commerce / Retail online","Stampa / Media / Influencer","Fornitore / Partner tecnico","Altro"];
+const TEMPS=[{v:"hot",icon:"\ud83d\udd25",lbl:"Caldo",desc:"Vuole procedere",color:"#E74C3C"},{v:"warm",icon:"\u2600\ufe0f",lbl:"Tiepido",desc:"Da ricontattare",color:"#F39C12"},{v:"cold",icon:"\u2744\ufe0f",lbl:"Freddo",desc:"Solo informativo",color:"#3498DB"}];
+const REGIONI=["Abruzzo","Basilicata","Calabria","Campania","Emilia-Romagna","Friuli Venezia Giulia","Lazio","Liguria","Lombardia","Marche","Molise","Piemonte","Puglia","Sardegna","Sicilia","Toscana","Trentino-Alto Adige","Umbria","Valle d'Aosta","Veneto","Estero"];
+
+let leads=[];
+let view="form";
+let form=emptyForm();
+let errors={};
+let search="";
+let filterT="all";
+
+function emptyForm(){return{collector:"",collectorOther:"",name:"",company:"",role:"",email:"",phone:"",city:"",region:"",interests:[],temperature:"",notes:"",orderNow:false}}
+
+function getCollectorDisplay(l){return l.collector==="Altro"?l.collectorOther||"Altro":l.collector}
+
+function save(){try{localStorage.setItem("odr-leads2",JSON.stringify(leads))}catch(e){}}
+function load(){try{const d=localStorage.getItem("odr-leads2");if(d)leads=JSON.parse(d)}catch(e){}}
+
+function render(){
+  const app=document.getElementById("app");
+  if(view==="success"){app.innerHTML=successHTML();setTimeout(()=>{view="form";render()},2000);return}
+  if(view==="list"){app.innerHTML=listHTML();return}
+  app.innerHTML=formHTML();
+}
+
+function formHTML(){
+  const isAltro=form.collector==="Altro";
+  return `
+  <div class="hdr">
+    <div><span class="logo">ODR</span><span class="sub">Cosmoprof 2026</span></div>
+    <button class="btn-list" onclick="showList()">\ud83d\udccb Contatti (${leads.length})</button>
+  </div>
+  <div class="wrap">
+    <h2>Nuovo contatto</h2>
+    <p class="sub-h">Compila i dati del visitatore allo stand</p>
+
+    <div class="mb">
+      <label class="field">Contatto preso da <span class="req">*</span></label>
+      <div class="collector-grid">
+        ${TEAM.map(t=>`<span class="coll-btn ${form.collector===t?"on":""}" onclick="pickCollector('${t}')">${t}</span>`).join("")}
+        <span class="coll-btn ${isAltro?"on":""}" onclick="pickCollector('Altro')">Altro...</span>
+      </div>
+      <div class="altro-input ${isAltro?"show":""}">
+        <input type="text" placeholder="Nome e Cognome operatore" value="${esc(form.collectorOther)}" oninput="upd('collectorOther',this.value)">
+      </div>
+      ${errors.collector?'<div class="err-msg" style="margin-top:4px">Seleziona o inserisci chi ha preso il contatto</div>':""}
+    </div>
+
+    <div class="mb">
+      <label class="field">Nome e cognome <span class="req">*</span></label>
+      <input type="text" placeholder="es. Maria Rossi" value="${esc(form.name)}" oninput="upd('name',this.value)">
+      ${errors.name?'<div class="err-msg">Campo obbligatorio</div>':""}
+    </div>
+
+    <div class="mb">
+      <label class="field">Azienda <span class="req">*</span></label>
+      <input type="text" placeholder="es. Farmacia Centrale" value="${esc(form.company)}" oninput="upd('company',this.value)">
+      ${errors.company?'<div class="err-msg">Campo obbligatorio</div>':""}
+    </div>
+
+    <div class="mb">
+      <label class="field">Ruolo</label>
+      <input type="text" placeholder="es. Responsabile acquisti" value="${esc(form.role)}" oninput="upd('role',this.value)">
+    </div>
+
+    <div class="row mb">
+      <div>
+        <label class="field">Email</label>
+        <input type="email" placeholder="email@esempio.com" value="${esc(form.email)}" oninput="upd('email',this.value)">
+      </div>
+      <div>
+        <label class="field">Telefono</label>
+        <input type="tel" placeholder="+39 333 000 0000" value="${esc(form.phone)}" oninput="upd('phone',this.value)">
+      </div>
+    </div>
+    ${errors.contact?'<div class="err-msg">Inserisci almeno email o telefono</div>':""}
+
+    <div class="row mb">
+      <div>
+        <label class="field">Citt\u00e0 <span class="req">*</span></label>
+        <input type="text" placeholder="es. Milano" value="${esc(form.city)}" oninput="upd('city',this.value)">
+        ${errors.city?'<div class="err-msg">Campo obbligatorio</div>':""}
+      </div>
+      <div>
+        <label class="field">Regione <span class="req">*</span></label>
+        <select onchange="upd('region',this.value)">
+          <option value="">Seleziona...</option>
+          ${REGIONI.map(r=>`<option ${form.region===r?"selected":""}>${r}</option>`).join("")}
+        </select>
+        ${errors.region?'<div class="err-msg">Campo obbligatorio</div>':""}
+      </div>
+    </div>
+
+    <div class="mb">
+      <label class="field">Interesse</label>
+      <div class="badges">
+        ${INTERESTS.map(i=>`<span class="badge ${form.interests.includes(i)?"on":""}" onclick="toggleInt('${esc(i)}')">${i}</span>`).join("")}
+      </div>
+    </div>
+
+    <div class="mb">
+      <label class="field">Classificazione lead <span class="req">*</span></label>
+      <div class="temps">
+        ${TEMPS.map(t=>`<div class="temp-btn ${form.temperature===t.v?"on":""}" style="${form.temperature===t.v?`border-color:${t.color}`:""}" onclick="upd('temperature','${t.v}');render()">
+          <div class="icon">${t.icon}</div>
+          <div class="lbl">${t.lbl}</div>
+          <div class="desc">${t.desc}</div>
+        </div>`).join("")}
+      </div>
+      ${errors.temperature?'<div class="err-msg" style="margin-top:6px">Seleziona la classificazione</div>':""}
+    </div>
+
+    <div class="check-row">
+      <input type="checkbox" id="ordnow" ${form.orderNow?"checked":""} onchange="upd('orderNow',this.checked);render()">
+      <div>
+        <label for="ordnow">Ordine immediato in fiera</label>
+        <div class="note">Sconto 10% applicato sull'ordine effettuato in fiera</div>
+      </div>
+    </div>
+
+    <div class="mb">
+      <label class="field">Note</label>
+      <textarea rows="3" placeholder="Appunti sull'incontro, richieste, follow-up..." oninput="upd('notes',this.value)">${esc(form.notes)}</textarea>
+    </div>
+
+    <button class="submit-btn" onclick="submit()">\ud83d\udcbe Salva contatto</button>
+    <p style="font-size:10px;color:var(--odr-muted);text-align:center;margin-top:10px">I dati sono salvati sul dispositivo. Usa "Esporta CSV" per scaricarli.</p>
+  </div>`;
+}
+
+function successHTML(){
+  return `<div class="success"><div class="big">\u2705</div><div class="msg">Contatto salvato!</div><div class="cnt">Totale: ${leads.length} contatti raccolti</div></div>`;
+}
+
+function listHTML(){
+  const hot=leads.filter(l=>l.temperature==="hot").length;
+  const warm=leads.filter(l=>l.temperature==="warm").length;
+  const cold=leads.filter(l=>l.temperature==="cold").length;
+  const orders=leads.filter(l=>l.orderNow).length;
+  const fl=leads.filter(l=>{
+    const s=search.toLowerCase();
+    const ms=!search||l.name.toLowerCase().includes(s)||l.company.toLowerCase().includes(s)||l.city.toLowerCase().includes(s)||(l.region||"").toLowerCase().includes(s)||getCollectorDisplay(l).toLowerCase().includes(s);
+    const mt=filterT==="all"||l.temperature===filterT;
+    return ms&&mt;
+  });
+
+  // Group by region for summary
+  const byRegion={};
+  leads.forEach(l=>{const r=l.region||"N/D";byRegion[r]=(byRegion[r]||0)+1});
+  const regionSummary=Object.entries(byRegion).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([r,n])=>`${r}: ${n}`).join(" · ");
+
+  return `
+  <div class="hdr">
+    <div><span class="logo">ODR</span><span class="sub">Contatti</span></div>
+    <div style="display:flex;gap:6px">
+      <button class="btn-csv" onclick="exportCSV()">\ud83d\udce5 CSV</button>
+      <button class="btn-new" onclick="showForm()">+ Nuovo</button>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="num" style="color:var(--odr-dark)">${leads.length}</div><div class="lbl">Totale</div></div>
+    <div class="stat" style="background:rgba(231,76,60,.08)"><div class="num" style="color:#E74C3C">${hot}</div><div class="lbl">\ud83d\udd25 Caldi</div></div>
+    <div class="stat" style="background:rgba(243,156,18,.08)"><div class="num" style="color:#F39C12">${warm}</div><div class="lbl">\u2600\ufe0f Tiepidi</div></div>
+    <div class="stat" style="background:rgba(52,152,219,.08)"><div class="num" style="color:#3498DB">${cold}</div><div class="lbl">\u2744\ufe0f Freddi</div></div>
+    <div class="stat" style="background:rgba(201,149,107,.1)"><div class="num" style="color:var(--odr-accent)">${orders}</div><div class="lbl">\ud83d\udee2 Ordini</div></div>
+  </div>
+  ${regionSummary?`<div style="padding:6px 16px;font-size:11px;color:var(--odr-muted);background:var(--color-background-secondary);">\ud83d\uddfa Top regioni: ${regionSummary}</div>`:""}
+  <div class="search-bar">
+    <input type="text" placeholder="\ud83d\udd0d Cerca nome, azienda, citt\u00e0, regione..." value="${esc(search)}" oninput="search=this.value;render()">
+    <div class="filters">
+      ${["all","hot","warm","cold"].map(f=>`<button class="filt ${filterT===f?"on":""}" onclick="filterT='${f}';render()">${f==="all"?"Tutti":TEMPS.find(t=>t.v===f)?.icon||""}</button>`).join("")}
+    </div>
+  </div>
+  <div class="list-wrap">
+    ${fl.length===0?`<div style="text-align:center;padding:40px;color:var(--odr-muted)">${leads.length===0?"Nessun contatto ancora.":"Nessun risultato."}</div>`:
+    fl.map(l=>{
+      const tc=TEMPS.find(t=>t.v===l.temperature);
+      const coll=getCollectorDisplay(l);
+      return `<div class="card" style="border-left-color:${tc?.color||"#ccc"}">
+        <div class="card-hdr">
+          <div>
+            <div class="name">${esc(l.name)}</div>
+            <div class="co">${esc(l.company)}${l.role?" \u2014 "+esc(l.role):""}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px">
+            <span class="date">${l.day||""}</span>
+            <button class="del" onclick="delLead('${l.id}')">\ud83d\uddd1</button>
+          </div>
+        </div>
+        <div class="meta">
+          ${l.email?"\ud83d\udce7 "+esc(l.email):""}
+          ${l.phone?"\ud83d\udcf1 "+esc(l.phone):""}
+          \ud83d\udccd ${esc(l.city)}${l.region?", "+esc(l.region):""}
+          \ud83d\udc64 ${esc(coll)}
+        </div>
+        ${l.interests.length?`<div class="tags">${l.interests.map(i=>`<span class="tag">${i}</span>`).join("")}</div>`:""}
+        ${l.orderNow?'<span class="order-badge">\ud83d\udee2 Ordine fiera \u2014 sconto 10%</span>':""}
+        ${l.notes?`<div class="note-box">${esc(l.notes)}</div>`:""}
+      </div>`;
+    }).join("")}
+  </div>
+  ${leads.length?`<div class="foot">
+    <button onclick="resetAll()">Elimina tutti</button>
+    <span>${fl.length} di ${leads.length} contatti</span>
+  </div>`:""}`;
+}
+
+function esc(s){return(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
+function upd(k,v){form[k]=v;errors={}}
+function pickCollector(name){form.collector=name;if(name!=="Altro")form.collectorOther="";errors={};render()}
+function toggleInt(i){const d=i.replace(/&#39;/g,"'");const idx=form.interests.indexOf(d);if(idx>-1)form.interests.splice(idx,1);else form.interests.push(d);render()}
+function showList(){view="list";render()}
+function showForm(){view="form";form=emptyForm();errors={};render()}
+
+function submit(){
+  errors={};
+  if(!form.collector)errors.collector=1;
+  if(form.collector==="Altro"&&!form.collectorOther.trim())errors.collector=1;
+  if(!form.name.trim())errors.name=1;
+  if(!form.company.trim())errors.company=1;
+  if(!form.email.trim()&&!form.phone.trim())errors.contact=1;
+  if(!form.city.trim())errors.city=1;
+  if(!form.region)errors.region=1;
+  if(!form.temperature)errors.temperature=1;
+  if(Object.keys(errors).length){render();window.scrollTo(0,0);return}
+  const lead={...form,id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),timestamp:new Date().toISOString(),day:new Date().toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"short"})};
+  leads.unshift(lead);save();
+  form=emptyForm();view="success";render();
+}
+
+function delLead(id){leads=leads.filter(l=>l.id!==id);save();render()}
+function resetAll(){if(confirm("Eliminare TUTTI i contatti? Azione irreversibile.")){leads=[];save();render()}}
+
+function exportCSV(){
+  if(!leads.length)return;
+  const h=["Operatore","Nome","Azienda","Ruolo","Email","Telefono","Citt\u00e0","Regione","Interessi","Temperatura","Ordine Fiera 10%","Note","Data","Timestamp"];
+  const rows=leads.map(l=>[getCollectorDisplay(l),l.name,l.company,l.role,l.email,l.phone,l.city,l.region,l.interests.join("; "),l.temperature,l.orderNow?"S\u00ec":"No",l.notes,l.day,l.timestamp]);
+  const csv=[h,...rows].map(r=>r.map(c=>`"${(c||"").replace(/"/g,'""')}"`).join(",")).join("\n");
+  const blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8;"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download=`ODR_Contatti_Cosmoprof_${new Date().toISOString().slice(0,10)}.csv`;a.click();
+}
+
+load();render();
+</script>
